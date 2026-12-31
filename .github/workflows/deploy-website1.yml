@@ -1,0 +1,28 @@
+name: Website 1 CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-release:
+    runs-on: [self-hosted, Linux, X64, devops-lab]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate website
+        run: |
+          test -f Index.html
+          echo "Website validation successful"
+
+      - name: Prepare release
+        run: |
+          RELEASE_DIR="/var/lib/devops-handoff/website1"
+          cp Index.html "$RELEASE_DIR/index.html"
+          echo "Website release transferred successfully"
