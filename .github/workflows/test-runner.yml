@@ -1,0 +1,23 @@
+name: Test DevOps Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    runs-on: [self-hosted, Linux, X64, devops-lab]
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check Ubuntu
+        run: |
+          echo "GitHub Actions runner is working"
+          hostname
+          whoami
+          cat /etc/os-release
+
+      - name: Check Docker
+        run: |
+          docker --version
